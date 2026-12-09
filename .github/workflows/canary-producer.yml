@@ -33,7 +33,7 @@ jobs:
         with:
           python-version: "3.13"
       - name: Verify the pinned kit
-        uses: The-Plum-Team/mod-base/actions/setup@be9487dddc34dba7e4457003dac13d77fefd6359 # v1.8.5
+        uses: The-Plum-Team/mod-base/actions/setup@8ec04b9a80d1d14182828e8c22c5eb5dc9dab111 # v1.8.6
         with:
           install-imaging: "false"
       - name: List the synthetic keys through the adapter
@@ -70,7 +70,7 @@ jobs:
         with:
           python-version: "3.13"
       - name: Verify the pinned kit and install the imaging dependency
-        uses: The-Plum-Team/mod-base/actions/setup@be9487dddc34dba7e4457003dac13d77fefd6359 # v1.8.5
+        uses: The-Plum-Team/mod-base/actions/setup@8ec04b9a80d1d14182828e8c22c5eb5dc9dab111 # v1.8.6
       - name: Generate the synthetic packaged output
         id: synthetic
         shell: bash
@@ -86,7 +86,7 @@ jobs:
             python3 -P scripts/canary/produce.py synthesize --key "$KEY" --output "$output"
           printf 'e2e_root=%s\ntree=%s\n' "$output" "$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
       - name: Prepare and hand off synthetic evidence
-        uses: The-Plum-Team/mod-base/actions/prepare-evidence@be9487dddc34dba7e4457003dac13d77fefd6359 # v1.8.5
+        uses: The-Plum-Team/mod-base/actions/prepare-evidence@8ec04b9a80d1d14182828e8c22c5eb5dc9dab111 # v1.8.6
         with:
           e2e-root: ${{ steps.synthetic.outputs.e2e_root }}
           key: ${{ matrix.key }}
@@ -110,7 +110,7 @@ jobs:
       actions: write
     steps:
       - name: Dispatch the separately locked Pages publication
-        uses: The-Plum-Team/mod-base/actions/notify-pages@be9487dddc34dba7e4457003dac13d77fefd6359 # v1.8.5
+        uses: The-Plum-Team/mod-base/actions/notify-pages@8ec04b9a80d1d14182828e8c22c5eb5dc9dab111 # v1.8.6
         with:
           operation: deploy
           run-id: ${{ github.run_id }}
